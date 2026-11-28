@@ -15,7 +15,7 @@
                 {
                   "node.name" =
                     if (config.networking.hostName == "nixos-desktop") then
-                      "alsa_output.pci-0000_0c_00.4.iec958-stereo"
+                      "alsa_output.pci-0000_0b_00.4.iec958-stereo"
                     else
                       "alsa_output.usb-GuangZhou_FiiO_Electronics_Co._Ltd_FiiO_K7-00.analog-stereo";
                 }
