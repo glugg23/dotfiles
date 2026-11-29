@@ -14,6 +14,9 @@
       "actual.lan.leonhardt.dev".extraConfig = ''
         reverse_proxy :5006
       '';
+      "mealie.lan.leonhardt.dev".extraConfig = ''
+        reverse_proxy :9000
+      '';
       "pihole.lan.leonhardt.dev".extraConfig = ''
         reverse_proxy :8001
       '';
