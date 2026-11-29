@@ -12,7 +12,7 @@
     '';
     virtualHosts = {
       "actual.lan.leonhardt.dev".extraConfig = ''
-        respond "Hello World!"
+        reverse_proxy :5006
       '';
     };
   };
