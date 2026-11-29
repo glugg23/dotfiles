@@ -6,6 +6,7 @@
     ./hardware-configuration.nix
     ../../git
     ../../nh.nix
+    ../../tailscale.nix
     ../../tmux.nix
     ../../zsh
   ];
