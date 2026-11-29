@@ -4,6 +4,7 @@
   imports = [
     ./disko.nix
     ./hardware-configuration.nix
+    ./services
     ../../git
     ../../nh.nix
     ../../tailscale.nix
@@ -27,8 +28,6 @@
   i18n.defaultLocale = "en_GB.UTF-8";
   console.keyMap = "uk";
 
-  # TODO: Disable password login once setup, available as a back up if tailscale fails
-  services.openssh.enable = true;
   services.zfs.autoScrub.enable = true;
 
   environment.systemPackages = with pkgs; [
