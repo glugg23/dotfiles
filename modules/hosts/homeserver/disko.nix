@@ -2,8 +2,7 @@
   disko.devices = {
     disk = {
       nvme0 = {
-        # TODO: Replace this with a /dev/disk/by-id device once assembled
-        device = "/dev/nvme0n1";
+        device = "/dev/disk/by-id/nvme-CT1000P310SSD8_25345250E64E";
         type = "disk";
         content = {
           type = "gpt";
@@ -37,7 +36,7 @@
         };
       };
       sda = {
-        device = "/dev/sda";
+        device = "/dev/disk/by-id/ata-ST4000NT001-3M2101_WX12HDSK";
         type = "disk";
         content = {
           type = "gpt";
@@ -51,7 +50,7 @@
         };
       };
       sdb = {
-        device = "/dev/sdb";
+        device = "/dev/disk/by-id/ata-ST4000NT001-3M2101_WX12HH74";
         type = "disk";
         content = {
           type = "gpt";

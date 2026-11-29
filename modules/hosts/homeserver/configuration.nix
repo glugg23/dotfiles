@@ -21,10 +21,7 @@
   boot.tmp.useTmpfs = true;
 
   networking.hostName = "homeserver";
-  # TODO: Set this to a fixed random number once installed
-  # Must do initial reboot with zfs_force=1 kernel param
-  # Or can fetch the value used from the install iso with `hostid`
-  networking.hostId = "abcd1234";
+  networking.hostId = "8425e349";
 
   time.timeZone = "Europe/London";
   i18n.defaultLocale = "en_GB.UTF-8";
