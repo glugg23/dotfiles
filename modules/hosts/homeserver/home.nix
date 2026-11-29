@@ -1,5 +1,7 @@
 {
   imports = [
+    ../../git/home.nix
+    ../../neovim.nix
     ../../vim.nix
     ../../zsh/home.nix
   ];

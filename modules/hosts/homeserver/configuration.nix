@@ -4,6 +4,7 @@
   imports = [
     ./disko.nix
     ./hardware-configuration.nix
+    ../../git
     ../../nh.nix
     ../../zsh
   ];
@@ -14,10 +15,7 @@
   # TODO: Check if we need to use a specific ZFS kernel version
   # https://wiki.nixos.org/wiki/ZFS#Selecting_the_latest_ZFS-compatible_Kernel
   boot.supportedFilesystems = [ "zfs" ];
-  boot.zfs = {
-    forceImportRoot = false;
-    # devNodes = "/dev/disk/by-partuuid";
-  };
+  boot.zfs.forceImportRoot = false;
   boot.tmp.useTmpfs = true;
 
   networking.hostName = "homeserver";
@@ -31,8 +29,9 @@
   services.openssh.enable = true;
   services.zfs.autoScrub.enable = true;
 
+  programs.tmux.enable = true;
+
   environment.systemPackages = with pkgs; [
-    git
     tree
   ];
 
