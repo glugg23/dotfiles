@@ -4,6 +4,7 @@
     baseIndex = 1;
     historyLimit = 50000;
     newSession = true;
+    secureSocket = false; # required on server
     shortcut = "a";
     terminal = "screen-256color";
     extraConfig = builtins.readFile ../config/tmux.conf;
