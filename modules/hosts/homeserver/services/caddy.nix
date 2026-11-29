@@ -1,0 +1,22 @@
+{ pkgs, ... }:
+
+{
+  services.caddy = {
+    enable = true;
+    package = pkgs.caddy.withPlugins {
+      plugins = [ "github.com/caddy-dns/digitalocean@v0.0.0-20250606074528-04bde2867106" ];
+      hash = "sha256-c6WJL6CuvcYAN3a6Sro8QWS6X7vcsMe2nFVPvub9qf0";
+    };
+    globalConfig = ''
+      acme_dns digitalocean {env.DIGITALOCEAN_API_TOKEN}
+    '';
+    virtualHosts = {
+      "actual.lan.leonhardt.dev".extraConfig = ''
+        respond "Hello World!"
+      '';
+    };
+  };
+
+  # TODO: Look at agenix or sops-nix to help manage this
+  systemd.services.caddy.serviceConfig.EnvironmentFile = [ "/var/secrets/caddy.env" ];
+}
