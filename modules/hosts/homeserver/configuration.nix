@@ -6,6 +6,7 @@
     ./hardware-configuration.nix
     ../../git
     ../../nh.nix
+    ../../tmux.nix
     ../../zsh
   ];
 
@@ -28,8 +29,6 @@
   # TODO: Disable password login once setup, available as a back up if tailscale fails
   services.openssh.enable = true;
   services.zfs.autoScrub.enable = true;
-
-  programs.tmux.enable = true;
 
   environment.systemPackages = with pkgs; [
     tree
