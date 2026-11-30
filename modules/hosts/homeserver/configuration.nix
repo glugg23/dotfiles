@@ -18,7 +18,10 @@
   # TODO: Check if we need to use a specific ZFS kernel version
   # https://wiki.nixos.org/wiki/ZFS#Selecting_the_latest_ZFS-compatible_Kernel
   boot.supportedFilesystems = [ "zfs" ];
-  boot.zfs.forceImportRoot = false;
+  boot.zfs = {
+    forceImportRoot = false;
+    extraPools = [ "dpool" ];
+  };
   boot.tmp.useTmpfs = true;
 
   networking.hostName = "homeserver";
@@ -37,6 +40,7 @@
   users.users.max = {
     isNormalUser = true;
     extraGroups = [
+      "jellyfin" # allow me to upload new media, maybe a better way to do this
       "max"
       "wheel"
     ];

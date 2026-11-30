@@ -119,8 +119,11 @@
             };
           in
           {
-            # Create with `sudo zfs create dpool/jellyfin`
-            # "jellyfin" = dataSet;
+            "jellyfin" = dataSet;
+            "jellyfin/media" = dataSet // {
+              options.recordsize = "1M";
+            };
+            "jellyfin/metadata" = dataSet;
           };
       };
     };
