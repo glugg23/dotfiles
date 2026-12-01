@@ -40,7 +40,6 @@
   users.users.max = {
     isNormalUser = true;
     extraGroups = [
-      "jellyfin" # allow me to upload new media, maybe a better way to do this
       "max"
       "wheel"
     ];
