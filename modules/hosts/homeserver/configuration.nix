@@ -31,6 +31,7 @@
   i18n.defaultLocale = "en_GB.UTF-8";
   console.keyMap = "uk";
 
+  services.fwupd.enable = true;
   services.zfs.autoScrub.enable = true;
 
   environment.systemPackages = with pkgs; [
