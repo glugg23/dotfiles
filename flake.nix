@@ -1,29 +1,45 @@
 {
   inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    nix-darwin.url = "github:nix-darwin/nix-darwin";
-    nix-darwin.inputs.nixpkgs.follows = "nixpkgs-darwin";
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
+    };
 
-    home-manager.url = "github:nix-community/home-manager";
-    home-manager.inputs.nixpkgs.follows = "nixpkgs-unstable";
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-    nixos-hardware.url = "github:NixOS/nixos-hardware";
-    nixos-hardware.inputs.nixpkgs.follows = "nixpkgs-unstable";
+    home-manager-unstable = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
 
-    disko.url = "github:nix-community/disko";
-    disko.inputs.nixpkgs.follows = "nixpkgs-unstable";
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
   };
   outputs =
     inputs@{
-      self,
-      nixpkgs-unstable,
+      disko,
       home-manager,
-      nixpkgs-darwin,
+      home-manager-unstable,
       nix-darwin,
       nixos-hardware,
-      disko,
+      nixpkgs,
+      nixpkgs-darwin,
+      nixpkgs-unstable,
+      self,
       ...
     }:
     {
@@ -33,7 +49,7 @@
         modules = [
           disko.nixosModules.disko
           ./modules/hosts/nixos-desktop/configuration.nix
-          home-manager.nixosModules.home-manager
+          home-manager-unstable.nixosModules.home-manager
           {
             home-manager = {
               useGlobalPkgs = true;
@@ -48,7 +64,7 @@
       nixosConfigurations.nixos-laptop = nixpkgs-unstable.lib.nixosSystem {
         modules = [
           ./modules/hosts/nixos-laptop/configuration.nix
-          home-manager.nixosModules.home-manager
+          home-manager-unstable.nixosModules.home-manager
           {
             home-manager = {
               useGlobalPkgs = true;
@@ -61,8 +77,7 @@
         ];
       };
 
-      # TODO: Switch this to nixos-26.11 when it releases
-      nixosConfigurations.homeserver = nixpkgs-unstable.lib.nixosSystem {
+      nixosConfigurations.homeserver = nixpkgs.lib.nixosSystem {
         modules = [
           disko.nixosModules.disko
           ./modules/hosts/homeserver/configuration.nix
@@ -78,7 +93,7 @@
         ];
       };
 
-      nixosConfigurations.iso = nixpkgs-unstable.lib.nixosSystem {
+      nixosConfigurations.iso = nixpkgs.lib.nixosSystem {
         modules = [
           ./modules/hosts/iso/configuration.nix
           home-manager.nixosModules.home-manager
@@ -92,7 +107,7 @@
         ];
       };
 
-      nixosConfigurations.nixos-vm = nixpkgs-unstable.lib.nixosSystem {
+      nixosConfigurations.nixos-vm = nixpkgs.lib.nixosSystem {
         modules = [
           disko.nixosModules.disko
           ./modules/hosts/nixos-vm/configuration.nix
@@ -108,7 +123,7 @@
         ];
       };
 
-      formatter.x86_64-linux = nixpkgs-unstable.legacyPackages.x86_64-linux.nixfmt-tree;
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
       formatter.aarch64-darwin = nixpkgs-darwin.legacyPackages.aarch64-darwin.nixfmt-tree;
     };
 }
