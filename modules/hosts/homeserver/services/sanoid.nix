@@ -7,7 +7,7 @@
         daily = 7;
         weekly = 4;
         monthly = 12;
-        yearly = 1;
+        yearly = 2;
         autoprune = true;
         autosnap = true;
       };
