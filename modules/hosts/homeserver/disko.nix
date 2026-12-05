@@ -96,6 +96,7 @@
             "os/nix" = mkDataSet "/nix";
             "os/var" = mkDataSet "/var";
             "os/var/lib" = mkDataSet "/var/lib";
+            "os/var/lib/jellyfin" = mkDataSet "/var/lib/jellyfin";
           };
       };
       dpool = {
@@ -121,6 +122,7 @@
           in
           {
             "backup" = dataSet;
+            "backup/jellyfin" = dataSet;
             "jellyfin" = dataSet;
             "jellyfin/media" = dataSet // {
               options.recordsize = "1M";
