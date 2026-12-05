@@ -7,5 +7,6 @@
     ./openssh.nix
     ./pihole.nix
     ./sanoid.nix
+    ./syncoid.nix
   ];
 }
