@@ -6,5 +6,6 @@
     ./mealie.nix
     ./openssh.nix
     ./pihole.nix
+    ./sanoid.nix
   ];
 }
