@@ -59,5 +59,9 @@
     };
   };
 
-  systemd.services.pihole-ftl.serviceConfig.EnvironmentFile = [ "/var/secrets/pihole.env" ];
+  systemd.services.pihole-ftl = {
+    after = [ "tailscaled.service" ];
+    wants = [ "tailscaled.service" ];
+    serviceConfig.EnvironmentFile = [ "/var/secrets/pihole.env" ];
+  };
 }
