@@ -12,7 +12,7 @@
     ../../niri/home.nix
     ../../noctalia/home.nix
     ../../podman/home.nix
-    ../../vim.nix
+    ../../ssh.nix
     ../../zsh/home.nix
   ];
 
