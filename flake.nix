@@ -34,9 +34,8 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
-    # TODO: Move this to a private git repo
     secrets = {
-      url = "path:/home/max/secrets";
+      url = "git+ssh://git@git.lan.leonhardt.dev:2222/max/secrets.git";
       flake = false;
     };
   };

@@ -166,14 +166,17 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1796578794,
-        "narHash": "sha256-vjfj49iKGIZEyRu84IRX0mVPCmP7BUcl+t1fpoObW20=",
-        "path": "/home/max/secrets",
-        "type": "path"
+        "lastModified": 1796589579,
+        "narHash": "sha256-92PoKIkebTyWDQcJ4ElQWQ2yCYwjONl5lKloSrBE8yk=",
+        "ref": "refs/heads/main",
+        "rev": "438b9175ab2671bb616c67fc1336ce89c34ce00d",
+        "revCount": 2,
+        "type": "git",
+        "url": "ssh://git@git.lan.leonhardt.dev:2222/max/secrets.git"
       },
       "original": {
-        "path": "/home/max/secrets",
-        "type": "path"
+        "type": "git",
+        "url": "ssh://git@git.lan.leonhardt.dev:2222/max/secrets.git"
       }
     },
     "sops-nix": {
