@@ -2,6 +2,7 @@
   imports = [
     ../../git/home.nix
     ../../neovim.nix
+    ../../ssh.nix
     ../../vim.nix
     ../../zsh/home.nix
   ];
