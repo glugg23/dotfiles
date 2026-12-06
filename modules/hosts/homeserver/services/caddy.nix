@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   services.caddy = {
@@ -26,6 +26,10 @@
     };
   };
 
-  # TODO: Look at agenix or sops-nix to help manage this
-  systemd.services.caddy.serviceConfig.EnvironmentFile = [ "/var/secrets/caddy.env" ];
+  sops.secrets."caddy/env" = {
+    owner = "caddy";
+    restartUnits = [ config.systemd.services.caddy.name ];
+  };
+
+  systemd.services.caddy.serviceConfig.EnvironmentFile = [ config.sops.secrets."caddy/env".path ];
 }

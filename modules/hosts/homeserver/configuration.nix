@@ -1,4 +1,9 @@
-{ pkgs, ... }:
+{
+  config,
+  pkgs,
+  secrets,
+  ...
+}:
 
 {
   imports = [
@@ -46,6 +51,12 @@
     ];
     shell = pkgs.zsh;
     initialHashedPassword = "$y$j9T$gOnjuoA8TAbuXxDP.DQuV/$Rs/32JtuGKtdVy2J8QZsHqzcErS2sFs/zf8IBMVuNRC";
+  };
+
+  # TODO: Can maybe base this off of ssh key later but pq for now
+  sops = {
+    age.keyFile = "/var/lib/sops/age/keys.txt";
+    defaultSopsFile = "${builtins.toString secrets}/${config.networking.hostName}/secrets.yaml";
   };
 
   nix.settings.experimental-features = [

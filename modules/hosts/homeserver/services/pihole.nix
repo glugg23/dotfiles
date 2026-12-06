@@ -1,3 +1,5 @@
+{ config, ... }:
+
 {
   services = {
     pihole-ftl = {
@@ -59,9 +61,14 @@
     };
   };
 
+  sops.secrets."pihole/env" = {
+    owner = "pihole";
+    restartUnits = [ config.systemd.services.pihole-ftl.name ];
+  };
+
   systemd.services.pihole-ftl = {
     after = [ "tailscaled.service" ];
     wants = [ "tailscaled.service" ];
-    serviceConfig.EnvironmentFile = [ "/var/secrets/pihole.env" ];
+    serviceConfig.EnvironmentFile = [ config.sops.secrets."pihole/env".path ];
   };
 }

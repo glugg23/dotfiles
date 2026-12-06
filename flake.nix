@@ -28,6 +28,17 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
+    # TODO: Move this to a private git repo
+    secrets = {
+      url = "path:/home/max/secrets";
+      flake = false;
+    };
   };
   outputs =
     inputs@{
@@ -39,7 +50,9 @@
       nixpkgs,
       nixpkgs-darwin,
       nixpkgs-unstable,
+      secrets,
       self,
+      sops-nix,
       ...
     }:
     {
@@ -78,8 +91,10 @@
       };
 
       nixosConfigurations.homeserver = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit secrets; };
         modules = [
           disko.nixosModules.disko
+          sops-nix.nixosModules.sops
           ./modules/hosts/homeserver/configuration.nix
           home-manager.nixosModules.home-manager
           {
@@ -123,7 +138,7 @@
         ];
       };
 
-      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
+      formatter.x86_64-linux = nixpkgs-unstable.legacyPackages.x86_64-linux.nixfmt-tree;
       formatter.aarch64-darwin = nixpkgs-darwin.legacyPackages.aarch64-darwin.nixfmt-tree;
     };
 }
