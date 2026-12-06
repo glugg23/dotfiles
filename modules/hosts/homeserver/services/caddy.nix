@@ -14,6 +14,9 @@
       "actual.lan.leonhardt.dev".extraConfig = ''
         reverse_proxy :5006
       '';
+      "git.lan.leonhardt.dev".extraConfig = ''
+        reverse_proxy :3000
+      '';
       "jellyfin.lan.leonhardt.dev".extraConfig = ''
         reverse_proxy :8096
       '';
