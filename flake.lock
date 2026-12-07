@@ -166,11 +166,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1796589579,
-        "narHash": "sha256-92PoKIkebTyWDQcJ4ElQWQ2yCYwjONl5lKloSrBE8yk=",
+        "lastModified": 1796672984,
+        "narHash": "sha256-m+h23HVXVYnKPqCF2329eu7pHGoT5knBCE/sz2KQcUM=",
         "ref": "refs/heads/main",
-        "rev": "438b9175ab2671bb616c67fc1336ce89c34ce00d",
-        "revCount": 2,
+        "rev": "c95a14b8a2c535dcf61a0cb7c0f64a38eaa8698e",
+        "revCount": 3,
         "type": "git",
         "url": "ssh://git@git.lan.leonhardt.dev:2222/max/secrets.git"
       },
