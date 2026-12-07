@@ -7,6 +7,7 @@
     ./mealie.nix
     ./openssh.nix
     ./pihole.nix
+    ./qbittorrent.nix
     ./sanoid.nix
     ./syncoid.nix
   ];

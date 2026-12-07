@@ -26,6 +26,9 @@
       "pihole.lan.leonhardt.dev".extraConfig = ''
         reverse_proxy :8001
       '';
+      "qbittorrent.lan.leonhardt.dev".extraConfig = ''
+        reverse_proxy :8081
+      '';
     };
   };
 
