@@ -6,7 +6,6 @@ let
   mullvadIpv4 = "141.98.252.67";
   mullvadPort = "51820";
   mark = 42;
-  markHex = lib.toLower (lib.toHexString mark);
 in
 {
   systemd.network = {
@@ -78,9 +77,9 @@ in
         content = ''
           chain output {
             type filter hook output priority filter; policy accept;
-            meta skuid ${qbitUid} oifname "lo" counter accept
-            meta skuid ${qbitUid} oifname "wg0" counter accept
-            meta mark 0x${markHex} ip daddr ${mullvadIpv4} udp dport ${mullvadPort} counter accept
+            meta skuid ${qbitUid} oifname "lo" accept
+            meta skuid ${qbitUid} oifname "wg0" accept
+            meta mark 0x${lib.toHexString mark} ip daddr ${mullvadIpv4} udp dport ${mullvadPort} accept
             meta skuid ${qbitUid} counter drop
           }
         '';
