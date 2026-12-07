@@ -1,8 +1,12 @@
-{ config, ... }:
+{ config, lib, ... }:
 
 let
   qbitUser = config.users.users.qbittorrent;
+  qbitUid = toString qbitUser.uid;
   mullvadIpv4 = "141.98.252.67";
+  mullvadPort = "51820";
+  mark = 42;
+  markHex = lib.toLower (lib.toHexString mark);
 in
 {
   systemd.network = {
@@ -14,8 +18,8 @@ in
       };
 
       wireguardConfig = {
-        PrivateKeyFile = "/run/secrets/mullvad";
-        FirewallMark = 42;
+        PrivateKeyFile = config.sops.secrets.mullvad.path;
+        FirewallMark = mark;
       };
 
       wireguardPeers = [
@@ -25,7 +29,7 @@ in
             "0.0.0.0/0"
             "::/0"
           ];
-          Endpoint = "${mullvadIpv4}:51820";
+          Endpoint = "${mullvadIpv4}:${mullvadPort}";
           RouteTable = 1000;
         }
       ];
@@ -64,27 +68,27 @@ in
 
   networking = {
     useNetworkd = true;
+    useDHCP = true;
     firewall.checkReversePath = "loose";
 
     nftables = {
       enable = true;
-      tables."${qbitUser.name}-vpn-guard" =
-        let
-          uid = toString qbitUser.uid;
-        in
-        {
-          family = "inet";
-          content = ''
-            chain output {
-              type filter hook output priority filter; policy accept;
-              meta skuid ${uid} oifname "lo" accept
-              meta skuid ${uid} oifname "wg0" accept
-              meta skuid ${uid} counter drop
-            }
-          '';
-        };
+      tables."${qbitUser.name}-vpn-guard" = {
+        family = "inet";
+        content = ''
+          chain output {
+            type filter hook output priority filter; policy accept;
+            meta skuid ${qbitUid} oifname "lo" counter accept
+            meta skuid ${qbitUid} oifname "wg0" counter accept
+            meta mark 0x${markHex} ip daddr ${mullvadIpv4} udp dport ${mullvadPort} counter accept
+            meta skuid ${qbitUid} counter drop
+          }
+        '';
+      };
     };
   };
 
-  sops.secrets.mullvad = { };
+  sops.secrets.mullvad = {
+    owner = "systemd-network";
+  };
 }

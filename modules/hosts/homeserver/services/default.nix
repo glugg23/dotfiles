@@ -10,5 +10,6 @@
     ./qbittorrent.nix
     ./sanoid.nix
     ./syncoid.nix
+    ./wireguard.nix
   ];
 }
