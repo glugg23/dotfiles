@@ -130,10 +130,10 @@
             "backup/jellyfin" = dataSet;
             "backup/mealie" = dataSet;
             "jellyfin" = dataSet;
-            "jellyfin/media" = dataSet // {
+            "jellyfin/metadata" = dataSet;
+            "media" = dataSet // {
               options.recordsize = "1M";
             };
-            "jellyfin/metadata" = dataSet;
           };
       };
     };
