@@ -5,12 +5,30 @@
     enable = true;
     webuiPort = 8081;
     serverConfig = {
-      Preferences = {
-        WebUI = {
-          Username = "max";
+      BitTorrent = {
+        ExcludedFileNamesEnabled = true;
+        Session = {
+          BTProtocol = "TCP";
+          DefaultSavePath = "/mnt/media/qbittorrent";
+          DisableAutoTMMByDefault = false;
+          DisableAutoTMMTriggers.CategorySavePathChanged = false;
+          DisableAutoTMMTriggers.DefaultSavePathChanged = false;
+          ExcludedFileNames = "*.rar, *.r[0-9]*";
+          GlobalDLSpeedLimit = 20000;
+          GlobalUPSpeedLimit = 2000;
+          Interface = "wg0";
+          InterfaceName = "wg0";
+          Preallocation = true;
+          QueueingSystemEnabled = false;
         };
       };
+      Core.AutoDeleteAddedTorrentFile = "IfAdded";
       LegalNotice.Accepted = true;
+      Preferences.WebUI = {
+        AlternativeUIEnabled = true;
+        RootFolder = "${pkgs.vuetorrent}/share/vuetorrent";
+        Username = "max";
+      };
     };
   };
 
