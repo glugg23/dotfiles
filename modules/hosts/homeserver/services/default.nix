@@ -9,6 +9,7 @@
     ./pihole.nix
     ./qbittorrent.nix
     ./sanoid.nix
+    ./sonarr.nix
     ./syncoid.nix
     ./wireguard.nix
   ];

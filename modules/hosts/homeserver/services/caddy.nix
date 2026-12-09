@@ -29,6 +29,9 @@
       "qbittorrent.lan.leonhardt.dev".extraConfig = ''
         reverse_proxy :8081
       '';
+      "sonarr.lan.leonhardt.dev".extraConfig = ''
+        reverse_proxy :8989
+      '';
     };
   };
 

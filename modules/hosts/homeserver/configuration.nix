@@ -47,11 +47,13 @@
     isNormalUser = true;
     extraGroups = [
       "max"
+      "media"
       "wheel"
     ];
     shell = pkgs.zsh;
     initialHashedPassword = "$y$j9T$gOnjuoA8TAbuXxDP.DQuV/$Rs/32JtuGKtdVy2J8QZsHqzcErS2sFs/zf8IBMVuNRC";
   };
+  users.groups.media = { };
 
   # TODO: Can maybe base this off of ssh key later but pq for now
   sops = {

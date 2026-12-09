@@ -3,6 +3,7 @@
 {
   services.jellyfin = {
     enable = true;
+    group = "media";
     hardwareAcceleration = {
       enable = true;
       type = "qsv";
