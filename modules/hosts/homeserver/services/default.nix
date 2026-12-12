@@ -5,6 +5,7 @@
     ./forgejo.nix
     ./jellyfin.nix
     ./mealie.nix
+    ./nfs.nix
     ./openssh.nix
     ./pihole.nix
     ./qbittorrent.nix

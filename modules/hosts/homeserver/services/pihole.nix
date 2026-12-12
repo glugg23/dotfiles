@@ -67,8 +67,8 @@
   };
 
   systemd.services.pihole-ftl = {
-    after = [ "tailscaled.service" ];
-    wants = [ "tailscaled.service" ];
+    after = [ "tailscale-online.target" ];
+    wants = [ "tailscale-online.target" ];
     serviceConfig.EnvironmentFile = [ config.sops.secrets."pihole/env".path ];
   };
 

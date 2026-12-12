@@ -134,6 +134,11 @@
             "media" = dataSet // {
               options.recordsize = "1M";
             };
+            "nfs" = dataSet;
+            "nfs/home" = dataSet;
+            "nfs/home/max" = dataSet // {
+              options.sharenfs = "rw=100.95.41.39:100.67.121.32,sync,no_subtree_check";
+            };
           };
       };
     };
