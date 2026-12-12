@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, lib, ... }:
 
 {
   services = {
@@ -71,4 +71,12 @@
     wants = [ "tailscaled.service" ];
     serviceConfig.EnvironmentFile = [ config.sops.secrets."pihole/env".path ];
   };
+
+  services.resolved.settings.Resolve = {
+    DNSStubListener = false;
+    DNS = [ "192.168.0.3" ];
+  };
+  environment.etc."resolv.conf".source = lib.mkIf config.services.resolved.enable (
+    lib.mkForce "/run/systemd/resolve/resolv.conf"
+  );
 }
