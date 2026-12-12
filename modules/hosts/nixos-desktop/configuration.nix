@@ -9,6 +9,7 @@
     ../../kde.nix
     ../../limine.nix
     ../../mullvad.nix
+    ../../nfs.nix
     ../../nh.nix
     ../../nix.nix
     ../../nvidia.nix

@@ -12,6 +12,7 @@
     ../../lid-guard.nix
     ../../limine.nix
     ../../mullvad.nix
+    ../../nfs.nix
     ../../nh.nix
     ../../niri/nixos.nix
     ../../nix.nix
