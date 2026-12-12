@@ -21,6 +21,7 @@
           InterfaceName = "wg0";
           Preallocation = true;
           QueueingSystemEnabled = false;
+          WebTorrentSTUNServer = "0.0.0.0"; # https://github.com/arvidn/libtorrent/issues/9301
         };
       };
       Core.AutoDeleteAddedTorrentFile = "IfAdded";
