@@ -7,6 +7,8 @@
       where = "/mnt/homeserver";
       type = "nfs";
       mountConfig.Options = "noatime";
+      after = [ "tailscale-online.target" ];
+      wants = [ "tailscale-online.target" ];
     }
   ];
 
@@ -14,14 +16,6 @@
     {
       where = "/mnt/homeserver";
       automountConfig.TimeoutIdleSec = "600";
-      after = [
-        "network-online.target"
-        "tailscale-online.target"
-      ];
-      wants = [
-        "network-online.target"
-        "tailscale-online.target"
-      ];
       wantedBy = [ "multi-user.target" ];
     }
   ];
