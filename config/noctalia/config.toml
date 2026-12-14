@@ -8,6 +8,7 @@ font_family = "JetBrainsMono NF"
 font_weight = 700
 margin_ends = 0
 radius = 0
+shadow = false
 start = [ "group:g3", "workspaces", "tray" ]
 
     [bar.default.dead_zone.actions]
