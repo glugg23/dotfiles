@@ -55,10 +55,14 @@
   };
   users.groups.media = { };
 
-  # TODO: Can maybe base this off of ssh key later but pq for now
   sops = {
-    age.keyFile = "/var/lib/sops/age/keys.txt";
     defaultSopsFile = "${builtins.toString secrets}/${config.networking.hostName}/secrets.yaml";
+    age = {
+      keyFile = "/var/lib/sops/age/keys.txt";
+      generateKey = false;
+      sshKeyPaths = [ ];
+    };
+    gnupg.sshKeyPaths = [ ];
   };
 
   nix.settings.experimental-features = [
