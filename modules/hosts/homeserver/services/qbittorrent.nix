@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   services.qbittorrent = {
@@ -36,6 +41,7 @@
 
   systemd.services.qbittorrent.serviceConfig = {
     UMask = "002";
+    TimeoutStopSec = lib.mkForce 90; # default is 30 mins...
     ExecStartPre =
       let
         confFile = "${config.services.qbittorrent.profileDir}/qBittorrent/config/qBittorrent.conf";
