@@ -100,6 +100,8 @@
             "os/var/lib/forgejo" = mkDataSet "/var/lib/forgejo";
             "os/var/lib/jellyfin" = mkDataSet "/var/lib/jellyfin";
             "os/var/lib/mealie" = mkDataSet "/var/lib/mealie";
+            "os/var/lib/qbittorrent" = mkDataSet "/var/lib/qBittorrent";
+            "os/var/lib/sonarr" = mkDataSet "/var/lib/sonarr";
           };
       };
       dpool = {
@@ -114,7 +116,6 @@
           compression = "lz4";
           dnodesize = "auto";
           mountpoint = "/mnt";
-          # recordsize = "1M";
           xattr = "sa";
         };
         datasets =
@@ -129,6 +130,8 @@
             "backup/forgejo" = dataSet;
             "backup/jellyfin" = dataSet;
             "backup/mealie" = dataSet;
+            "backup/qbittorrent" = dataSet;
+            "backup/sonarr" = dataSet;
             "jellyfin" = dataSet;
             "jellyfin/metadata" = dataSet;
             "media" = dataSet // {
