@@ -70,6 +70,7 @@
     kdePackages.dolphin
     kdePackages.ffmpegthumbs
     kdePackages.gwenview
+    kdePackages.kde-cli-tools
     libreoffice-qt-stable
     obsidian
     pavucontrol
