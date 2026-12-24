@@ -3,7 +3,6 @@ final: prev: {
     kfinal: kprev:
     let
       version = kprev.plasma-workspace.version;
-      gtk3 = prev.gtk3;
 
       plasmaWorkspaceMenu = prev.stdenv.mkDerivation {
         name = "plasma-workspace-applications-menu";
@@ -35,8 +34,6 @@ final: prev: {
           makeWrapper ${kprev.dolphin}/bin/dolphin $out/bin/dolphin \
             --set-default XDG_CONFIG_DIRS /etc/xdg \
             --prefix XDG_CONFIG_DIRS : "${plasmaWorkspaceMenu}/etc/xdg" \
-            --set-default XDG_DATA_DIRS /usr/local/share/:/usr/share/ \
-            --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}" \
             --run "${kprev.kservice}/bin/kbuildsycoca6 --noincremental ${plasmaWorkspaceMenu}/etc/xdg/menus/applications.menu"
         '';
       };
