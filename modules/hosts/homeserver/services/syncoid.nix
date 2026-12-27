@@ -5,31 +5,15 @@
       "--no-privilege-elevation"
       "--no-sync-snap"
     ];
-    interval = "daily";
-    localSourceAllow = [
-      "bookmark"
-      "hold"
-      "mount"
-      "send"
-    ];
-    localTargetAllow = [
-      "change-key"
-      "compression"
-      "create"
-      "destroy"
-      "mount"
-      "mountpoint"
-      "receive"
-      "rollback"
-    ];
+    interval = "*-*-* 00:15:00";
 
     commands = {
       "rpool/os/var/lib" = {
         target = "dpool/backup";
         recursive = true;
         extraArgs = [
-          "--delete-target-snapshots"
           "--skip-parent"
+          "--exclude-snaps=^autosnap_.+_hourly$"
         ];
       };
     };
