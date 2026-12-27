@@ -89,6 +89,10 @@
               options.mountpoint = "legacy";
               mountpoint = m;
             };
+            mntNone = {
+              type = "zfs_fs";
+              options.mountpoint = "none";
+            };
           in
           {
             "os" = mkDataSet "/";
@@ -99,6 +103,9 @@
             "os/var/lib/actual" = mkDataSet "/var/lib/actual";
             "os/var/lib/forgejo" = mkDataSet "/var/lib/forgejo";
             "os/var/lib/jellyfin" = mkDataSet "/var/lib/jellyfin";
+            "os/var/lib/jellyfin/data" = mntNone;
+            "os/var/lib/jellyfin/data/attachments" = mkDataSet "/var/lib/jellyfin/data/attachments";
+            "os/var/lib/jellyfin/data/subtitles" = mkDataSet "/var/lib/jellyfin/data/subtitles";
             "os/var/lib/mealie" = mkDataSet "/var/lib/mealie";
             "os/var/lib/qbittorrent" = mkDataSet "/var/lib/qBittorrent";
             "os/var/lib/sonarr" = mkDataSet "/var/lib/sonarr";

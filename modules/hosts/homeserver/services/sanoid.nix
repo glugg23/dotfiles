@@ -36,6 +36,10 @@
         processChildrenOnly = true;
         useTemplate = [ "daily" ];
       };
+
+      "rpool/os/var/lib/jellyfin" = {
+        skip_children = true;
+      };
     };
   };
 }
