@@ -27,6 +27,10 @@
     ../../zsh
   ];
 
+  nixpkgs.overlays = [
+    (import ../../overlays/dolphin.nix)
+  ];
+
   hardware.bluetooth.enable = true;
 
   boot.kernelPackages = pkgs.linuxPackages_latest;

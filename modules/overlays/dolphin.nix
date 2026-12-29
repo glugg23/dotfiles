@@ -27,7 +27,10 @@ final: prev: {
     {
       dolphin = prev.symlinkJoin {
         name = "dolphin-wrapped";
-        paths = [ kprev.dolphin ];
+        paths = [
+          kprev.dolphin
+          # kprev.dolphin.dev
+        ];
         nativeBuildInputs = [ prev.makeWrapper ];
         postBuild = ''
           rm $out/bin/dolphin
@@ -36,6 +39,9 @@ final: prev: {
             --prefix XDG_CONFIG_DIRS : "${plasmaWorkspaceMenu}/etc/xdg" \
             --run "${kprev.kservice}/bin/kbuildsycoca6 --noincremental ${plasmaWorkspaceMenu}/etc/xdg/menus/applications.menu"
         '';
+        passthru = (kprev.dolphin.passthru or { }) // {
+          dev = kprev.dolphin.dev;
+        };
       };
     }
   );
