@@ -10,8 +10,10 @@
     ./disko.nix
     ./hardware-configuration.nix
     ./services
+    ../../features
     ../../git
     ../../nh.nix
+    ../../nix.nix
     ../../tailscale.nix
     ../../tmux.nix
     ../../zsh
@@ -39,10 +41,6 @@
   services.fwupd.enable = true;
   services.zfs.autoScrub.enable = true;
 
-  environment.systemPackages = with pkgs; [
-    tree
-  ];
-
   users.users.max = {
     isNormalUser = true;
     extraGroups = [
@@ -65,10 +63,7 @@
     gnupg.sshKeyPaths = [ ];
   };
 
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
+  nixpkgs.config.allowUnfree = false;
 
   system.stateVersion = "26.11";
 }

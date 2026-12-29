@@ -4,6 +4,7 @@
   imports = [
     ./disko.nix
     ./hardware-configuration.nix
+    ../../features
     ../../fonts.nix
     ../../git
     ../../kde.nix
@@ -66,6 +67,7 @@
   environment.systemPackages = with pkgs; [
     (callPackage ../../pkgs/rpgmaker-mv-decrypter.nix { })
     (callPackage ../../scripts/switch-audio-profile.nix { })
+    btop-cuda
     fastfetch
     gallery-dl
     gimp
@@ -77,7 +79,6 @@
     qbittorrent
     signal-desktop
     spotify
-    tree
     unrar
     vesktop
     vscodium-fhs

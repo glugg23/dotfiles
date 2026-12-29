@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   qbitUser = config.users.users.qbittorrent;
@@ -90,4 +95,8 @@ in
   sops.secrets.mullvad = {
     owner = "systemd-network";
   };
+
+  environment.systemPackages = with pkgs; [
+    wireguard-tools
+  ];
 }

@@ -7,6 +7,7 @@
   imports = [
     ./file-systems.nix
     ./hardware-configuration.nix
+    ../../features
     ../../fonts.nix
     ../../git
     ../../lid-guard.nix
@@ -64,6 +65,7 @@
   programs.direnv.enable = true;
 
   environment.systemPackages = with pkgs; [
+    btop
     fastfetch
     gimp
     kdePackages.ark
@@ -76,7 +78,6 @@
     pavucontrol
     qbittorrent
     spotify
-    tree
     vesktop
     vscodium-fhs
     yazi
