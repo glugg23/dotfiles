@@ -100,6 +100,7 @@
     isNormalUser = true;
     extraGroups = [
       "max"
+      "networkmanager"
       "wheel"
     ];
     shell = pkgs.zsh;
