@@ -106,6 +106,7 @@
             "os/var/lib/jellyfin/data" = mntNone;
             "os/var/lib/jellyfin/data/attachments" = mkDataSet "/var/lib/jellyfin/data/attachments";
             "os/var/lib/jellyfin/data/subtitles" = mkDataSet "/var/lib/jellyfin/data/subtitles";
+            "os/var/lib/jellyfin/metadata" = mkDataSet "/var/lib/jellyfin/metadata";
             "os/var/lib/mealie" = mkDataSet "/var/lib/mealie";
             "os/var/lib/qbittorrent" = mkDataSet "/var/lib/qBittorrent";
             "os/var/lib/sonarr" = mkDataSet "/var/lib/sonarr";
@@ -139,8 +140,6 @@
             "backup/mealie" = dataSet;
             "backup/qbittorrent" = dataSet;
             "backup/sonarr" = dataSet;
-            "jellyfin" = dataSet;
-            "jellyfin/metadata" = dataSet;
             "media" = dataSet // {
               options.recordsize = "1M";
             };
