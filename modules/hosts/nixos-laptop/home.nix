@@ -58,9 +58,5 @@
     style.name = "breeze";
   };
 
-  home.sessionVariables = {
-    QT_QPA_PLATFORMTHEME = "gtk3";
-  };
-
   home.stateVersion = "25.11";
 }
