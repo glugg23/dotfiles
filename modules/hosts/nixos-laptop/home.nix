@@ -31,8 +31,6 @@
     extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
   };
 
-  xdg.configFile.kdeglobals.source = "${pkgs.kdePackages.breeze}/share/color-schemes/BreezeDark.colors";
-
   dconf = {
     enable = true;
     settings = {

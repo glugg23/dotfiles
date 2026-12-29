@@ -1,4 +1,5 @@
 {
+  lib,
   pkgs,
   ...
 }:
@@ -10,6 +11,7 @@
     ../../features
     ../../fonts.nix
     ../../git
+    ../../kde.nix
     ../../lid-guard.nix
     ../../limine.nix
     ../../mullvad.nix
@@ -23,10 +25,6 @@
     ../../podman/nixos.nix
     ../../tailscale.nix
     ../../zsh
-  ];
-
-  nixpkgs.overlays = [
-    (import ../../overlays/dolphin.nix)
   ];
 
   hardware.bluetooth.enable = true;
@@ -43,6 +41,7 @@
   i18n.defaultLocale = "en_GB.UTF-8";
   console.keyMap = "uk";
 
+  services.displayManager.defaultSession = lib.mkForce "niri";
   services.libinput.enable = true;
   services.flatpak.enable = true;
   services.upower.enable = true;
