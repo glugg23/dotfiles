@@ -41,6 +41,17 @@
   services.fwupd.enable = true;
   services.zfs.autoScrub.enable = true;
 
+  environment.systemPackages = with pkgs; [
+    btop
+  ];
+
+  security.wrappers.btop = {
+    source = "${pkgs.btop}/bin/btop";
+    capabilities = "cap_perfmon+ep";
+    owner = "root";
+    group = "root";
+  };
+
   users.users.max = {
     isNormalUser = true;
     extraGroups = [
