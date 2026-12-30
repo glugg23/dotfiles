@@ -78,10 +78,12 @@
         "extensions.activeThemeID" = "nova-ash@mozilla.org";
         "general.smoothScroll" = false;
         "intl.locale.requested" = "en-GB,en-US";
+        "layout.css.prefers-color-scheme.content-override" = 0;
         "middlemouse.paste" = false;
         "privacy.globalprivacycontrol.enabled" = true;
         "privacy.userContext.enabled" = false;
         "privacy.userContext.ui.enabled" = false;
+        "ui.systemUsesDarkTheme" = 1;
       };
 
       # Customises nav bar element placement.
