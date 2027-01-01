@@ -45,8 +45,6 @@
   console.keyMap = "uk";
   services.xserver.xkb.layout = "gb";
 
-  services.displayManager.plasma-login-manager.enable = true;
-
   services.udev.extraRules =
     let
       mkRule = as: lib.concatStringsSep ", " as;

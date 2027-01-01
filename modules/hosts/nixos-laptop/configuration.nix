@@ -19,7 +19,6 @@
     ../../nh.nix
     ../../niri/nixos.nix
     ../../nix.nix
-    ../../noctalia/nixos.nix
     ../../pipewire.nix
     ../../plymouth.nix
     ../../podman/nixos.nix

@@ -10,7 +10,7 @@
     ../../mpv.nix
     ../../neovim.nix
     ../../niri/home.nix
-    ../../noctalia/home.nix
+    ../../noctalia.nix
     ../../podman/home.nix
     ../../ssh.nix
     ../../zsh/home.nix

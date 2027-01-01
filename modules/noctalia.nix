@@ -1,6 +1,6 @@
 {
   programs.noctalia = {
     enable = true;
-    settings = ../../config/noctalia/config.toml;
+    settings = ../config/noctalia/config.toml;
   };
 }
