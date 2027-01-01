@@ -4,7 +4,7 @@
     templates = {
       daily = {
         frequently = 0;
-        hourly = 24;
+        hourly = 0;
         daily = 7;
         weekly = 1;
         monthly = 1;
